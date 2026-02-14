@@ -1,0 +1,42 @@
+@model IEnumerable<MonAppIdentity.Models.Produit>
+@{
+    ViewData["Title"] = "Mon Panier";
+}
+
+<h1>Mon Panier</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+@if (!Model.Any())
+{
+    <p>Votre panier est vide.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Description</th>
+            <th>Prix</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var produit in Model)
+        {
+            <tr>
+                <td>@produit.Nom</td>
+                <td>@produit.Description</td>
+                <td>@produit.Prix €</td>
+                <td>
+                    <a asp-action="Supprimer" asp-route-produitId="@produit.Id" class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

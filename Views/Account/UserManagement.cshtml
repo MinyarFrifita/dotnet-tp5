@@ -1,0 +1,27 @@
+@model IEnumerable<MonAppIdentity.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Gestion des Utilisateurs";
+}
+
+<h1>Liste des Utilisateurs</h1>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Nom d'utilisateur</th>
+        <th>Email</th>
+        <th>Ville</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.UserName</td>
+            <td>@item.Email</td>
+            <td>@item.City</td>
+        </tr>
+    }
+    </tbody>
+</table>

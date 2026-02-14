@@ -1,0 +1,27 @@
+@model IEnumerable<MonAppIdentity.Models.Produit>
+@{
+    ViewData["Title"] = "Tous les produits";
+}
+
+<h1>Tous les produits</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-info">@TempData["Message"]</div>
+}
+
+<div class="row">
+    @foreach (var produit in Model)
+    {
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">@produit.Nom</h5>
+                    <p class="card-text">@produit.Description</p>
+                    <p class="card-text"><strong>@produit.Prix €</strong></p>
+                    <a asp-action="Ajouter" asp-route-produitId="@produit.Id" class="btn btn-primary">Ajouter au panier</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
